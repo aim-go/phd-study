@@ -1,4 +1,4 @@
-# Diffusion models 
+# Diffusion models series
 
 文献概览：[博客1]、[博客2]、[博客3]
 
@@ -30,8 +30,9 @@ Diffusion model是一个基于概率论建立的隐变量模型，它首先假�
 $$
 [ X_T , X_{T-1} , ... , X_0 ]
 $$
-
-![logo](picture/figure2.png)
+<div align="center">
+  <img src="assets/figure2.png"  width="600"/><br/>
+</div>
 
 除了最终图像结果的$X_0$以外，其余的随机变量 $X_1 , X_2 , ... , X_T$ 均视为隐变量。
 
@@ -187,7 +188,7 @@ $$
 ### 🟡 算法架构梳理
 
 - 算法预测阶段：
-    - 从标准高斯分布$x_t \sim \mathcal{N}(0,I) $中采样；
+    - 从标准高斯分布$x_t \sim \mathcal{N}(0,I)$中采样；
     - 利用网络预测噪声，进行reverse process过程：
         - 网络预测时间步$t$中的噪声数据：$\epsilon_\theta$
         - 计算 $\tilde\mu_t(x_t,x_0):= C_1(t) \cdot x_t + C_2(t) \cdot x_0$ ， 其中：$x_0 = \frac{x_t - M_2\epsilon_\theta}{M_1}$
